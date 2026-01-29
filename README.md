@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### Deploy + connect a Hostinger domain
+
+1. Push this project to GitHub.
+2. Go to Vercel → **Add New…** → **Project** → import your repo.
+3. Framework preset: **Next.js** (defaults are fine) → **Deploy**.
+4. In Vercel: Project → **Settings** → **Domains** → add your domain (e.g. `driesgeuns.com`).
+5. In Hostinger: Domains → **DNS / Nameservers** → manage DNS zone and add:
+	- **A** record: `@` → `76.76.21.21`
+	- **CNAME** record: `www` → `cname.vercel-dns.com`
+6. Remove any conflicting A/CNAME records for `@` or `www`.
+7. Wait for DNS to propagate (often minutes, sometimes up to 24h), then refresh the domain status in Vercel.
+
